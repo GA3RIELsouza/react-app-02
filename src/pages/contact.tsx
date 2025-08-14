@@ -46,7 +46,7 @@ export default function Contact() {
             <hr className="border-1 w-full"></hr>
 
             <form onSubmit={handleSubmit(onSubmit)}>
-                <div>
+                <div className="grid grid-cols-1">
                     <label htmlFor="question" className="text-sm mt-10">
                         Digite sua pergunta abaixo:
                     </label>
@@ -56,13 +56,15 @@ export default function Contact() {
                     </p>
                 </div>
 
-                <label htmlFor="email" className="text-sm mt-10">
-                    Informe seu e-mail:
-                </label>
-                <input type="text" {...register("email")} className="border-2 rounded-lg px-2 py-1 mt-2 bg-white text-black"></input>
-                <p className="text-sm mt-1 bg-red-900 text-white">
-                    {errors.email?.message as any}
-                </p>
+                <div className="grid grid-cols-1">
+                    <label htmlFor="email" className="text-sm mt-10">
+                        Informe seu e-mail:
+                    </label>
+                    <input type="text" {...register("email")} className="border-2 rounded-lg px-2 py-1 mt-2 bg-white text-black"></input>
+                    <p className="text-sm mt-1 bg-red-900 text-white">
+                        {errors.email?.message as any}
+                    </p>
+                </div>
                 
                 <input type="submit" className="mt-4 p-4 bg-green-800 text-white"></input>
             </form>
