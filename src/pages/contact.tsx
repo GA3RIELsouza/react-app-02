@@ -1,6 +1,38 @@
+import { useForm } from "react-hook-form"
+import * as yup from "yup"
+import { yupResolver } from "@hookForm/resolvers/yup"
+
 export default function Contact() {
+    type formData = {
+        question: string
+        email: string
+    }
+
+    const schema = yup.object().shape({
+        question: yup
+            .string()
+            .required("É necessário informar a pergunta.")
+            .min(3, "A pergunta deve ter pelo menos três caracteres."),
+        email: yup
+            .string()
+            .email("E-mail inválido.")
+            .required("É necessário informar o e-mail.")
+    })
+
+    const {
+        register,
+        handleSubmit,
+        formState: { errors }
+    } = useForm<formData>({
+        resolver: yupResolver(schema)
+    })
+    
+    const onSubmit = (data: formData) => {
+        alert(`question=\"${data.question}\"\nemail=\"${data.email}\"`)
+    }
+
     return(
-        <main
+        <div
             className="flex flex-col items-center text-center py-8 bg-gradient-to-r from-red-400 to-purple-400 min-h-screen">
 
             <h1 className="text-xl font-bold text-shadow-lg">
@@ -13,11 +45,27 @@ export default function Contact() {
 
             <hr className="border-1 w-full"></hr>
 
-            <p className="text-sm mt-10">
-                Digite sua pergunta abaixo:
-            </p>
+            <form onSubmit={handleSubmit(onSubmit)}>
+                <div>
+                    <label htmlFor="question" className="text-sm mt-10">
+                        Digite sua pergunta abaixo:
+                    </label>
+                    <input type="text" {...register("question")} className="border-2 rounded-lg px-2 py-1 mt-2 bg-white text-black"></input>
+                    <p className="text-sm mt-1 bg-red-900 text-white">
+                        {errors.question?.message as any}
+                    </p>
+                </div>
 
-            <input type="text" className="border-2 rounded-lg px-2 py-1 mt-2 bg-red-500 text-black"></input>
-        </main>
+                <label htmlFor="email" className="text-sm mt-10">
+                    Informe seu e-mail:
+                </label>
+                <input type="text" {...register("email")} className="border-2 rounded-lg px-2 py-1 mt-2 bg-white text-black"></input>
+                <p className="text-sm mt-1 bg-red-900 text-white">
+                    {errors.email?.message as any}
+                </p>
+                
+                <input type="submit" className="mt-4 p-4 bg-green-800 text-white"></input>
+            </form>
+        </div>
     )
 }

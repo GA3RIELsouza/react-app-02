@@ -13,6 +13,21 @@ npm install tailwindcss @tailwindcss/vite
 npm install react-router-dom
 ```
 
+# Instalar Yup
+```bash
+npm install yup
+```
+
+# Instalar React Hook Form
+```bash
+npm install react-hook-form
+```
+
+# Instalar Hook Form Resolvers
+```bash
+npm install @hookform/resolvers
+```
+
 # Rodar projeto
 ```bash
 npm run dev
