@@ -1,25 +1,56 @@
+import { FaReact, FaRocket } from "react-icons/fa"
+import { FcIdea } from "react-icons/fc"
+
 export default function Home() {
     return(
-        <div
-            className="flex flex-col items-center text-center py-8 bg-gradient-to-r from-red-400 to-purple-400 min-h-screen">
+        <>
+            <div className="
+                bg-white
+                shadow-x1
+                rounded-2xl
+                p-10
+                max-w-2x1
+                text-center">
+                <FaReact className="w-16 h-16 text-blue-500 animate-spin mx-auto my-5" />
 
-            <h1 className="text-xl font-bold text-shadow-lg">
-                Bem-vindo REACT + VITE + TAILWINDCSS
-            </h1>
+                <div className="flex gap-5">
+                    <FcIdea />
+                    <h1 className="text-xl font-bold text-shadow-lg">
+                        Bem-vindo REACT + VITE + TAILWINDCSS
+                    </h1>
+                    <FcIdea />
+                </div>
+                
 
-            <p className="text-sm mt-10">
-                Página web interativa e responsiva
-            </p>
+                <p className="text-sm mt-10">
+                    Página web interativa e responsiva
+                </p>
 
-            <hr className="border-1 w-full"></hr>
+                <hr className="border-1 w-full"></hr>
 
-            <p className="text-sm mt-10">
-                Quer saber como tudo funciona?
-            </p>
+                <p className="text-sm mt-10">
+                    Quer saber como tudo funciona?
+                </p>
 
-            <label className="border-2 rounded-lg px-2 py-1 mt-2 bg-red-500 text-black">
-                Clique aqui
-            </label>
-        </div>
+                <button className="
+                    flex
+                    items-center
+                    justify-center
+                    gap-3
+                    border-2
+                    rounded-lg
+                    px-6
+                    py-4
+                    mt-2
+                    mx-auto
+                    bg-red-500
+                    text-white
+                    hover:bg-red-900
+                    shadow-md
+                    transition transform hover:scale-105">
+                    <FaRocket /> Clique aqui
+                </button>
+            </div>
+        </>
     )
 }

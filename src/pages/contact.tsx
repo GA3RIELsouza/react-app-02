@@ -32,9 +32,7 @@ export default function Contact() {
     }
 
     return(
-        <div
-            className="flex flex-col items-center text-center py-8 bg-gradient-to-r from-red-400 to-purple-400 min-h-screen">
-
+        <>
             <h1 className="text-xl font-bold text-shadow-lg">
                 Entre em contato conosco
             </h1>
@@ -68,6 +66,6 @@ export default function Contact() {
                 
                 <input type="submit" className="mt-4 p-4 bg-green-800 text-white"></input>
             </form>
-        </div>
+        </>
     )
 }

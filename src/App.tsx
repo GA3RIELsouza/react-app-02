@@ -9,7 +9,16 @@ export default function App() {
     return (
         <BrowserRouter>
             <Header />
-            <main>
+            <main className="
+                flex
+                flex-col
+                items-center
+                text-center
+                py-8
+                bg-gradient-to-r
+                from-red-400
+                to-purple-400
+                min-h-screen">
                 <Routes>
                     <Route path="/" element={<Home />} />
                     <Route path="/contact" element={<Contact />} />

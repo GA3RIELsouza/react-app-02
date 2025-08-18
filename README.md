@@ -28,6 +28,11 @@ npm install react-hook-form
 npm install @hookform/resolvers
 ```
 
+# Instalar React Icons
+```bash
+npm install react-icons
+```
+
 # Rodar projeto
 ```bash
 npm run dev
